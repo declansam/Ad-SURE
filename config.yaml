@@ -1,0 +1,65 @@
+
+# Device Configuration
+device: 'auto'  # 'auto', 'cuda', or 'cpu'
+
+# Model Architecture
+model:
+  backbone: 'resnet50'  # 'resnet18' or 'resnet50'
+  feature_dim: 512
+  projected_dim: 32
+  num_task_classes: 10
+  hidden_dim: 256
+
+# Privacy Parameters
+privacy:
+  noise_std: 0.5
+  num_bits: 4
+  projection_seed: 42
+  lambda_identity: 2.0
+
+# Training Parameters
+training:
+  batch_size: 200
+  num_epochs: 10              # privacy-preserving training epochs
+  baseline_epochs: 10         # baseline model epochs
+  learning_rate: 0.0001
+  learning_rate_baseline: 0.001
+  learning_rate_inversion: 0.001
+  dropout_encoder: 0.5
+  dropout_transform: 0.4
+  dropout_classifier: 0.3
+
+# Dataset Parameters
+dataset:
+  train_size: 10000
+  test_size: 2000
+  num_identities: 50
+  num_workers: 8
+  pin_memory: true
+  data_root: './data'
+
+# Data Transforms
+transforms:
+  resize: 224
+  normalize_mean: [0.5, 0.5, 0.5]
+  normalize_std: [0.5, 0.5, 0.5]
+
+# Attack Parameters
+attack:
+  inversion_steps: 200          # inversion attack steps
+  sample_size: 50
+  visualization_samples: 8
+
+# Output Parameters
+output:
+  results_dir: 'outputs'
+  reconstruction_image: 'reconstruction_comparison.png'
+  training_curves: 'training_curves.png'
+  baseline_model: 'baseline_model.pth'
+  privacy_model: 'privacy_preserving_model.pth'
+
+# Privacy Thresholds
+thresholds:
+  secure_psnr: 15.0
+  moderate_psnr: 20.0
+  random_identity_rate: 0.02  # 2% for 50 identities

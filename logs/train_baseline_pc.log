@@ -1,0 +1,190 @@
+Configuration loaded from config.yaml
+Using device: cuda
+  GPU: NVIDIA A100 80GB PCIe
+  Memory: 80.0 GB
+Output directory: outputs
+
+================================================================================
+PRIVACY-PRESERVING IMAGE CLASSIFICATION SYSTEM
+================================================================================
+Device:                  cuda
+Model Backbone:          resnet50
+Feature Dimension:       512
+Projected Dimension:     32
+Batch Size:              200
+Training Size:           10000
+Test Size:               2000
+Number of Identities:    50
+Privacy Noise Std:       0.5
+Quantization Bits:       4
+
+Loading datasets...
+Files already downloaded and verified
+Files already downloaded and verified
+Dataset loaded successfully
+  Train samples: 10000
+  Test samples: 2000
+  Image shape: (3, 224, 224)
+  Task classes: 10
+  User identities: 49
+
+============================================================
+PHASE 1: BASELINE TRAINING
+============================================================
+======================================================================
+BASELINE: Classification on Original Images
+======================================================================
+  Epoch 1/10 - Train Acc: 57.30%, Loss: 1.2783
+  Epoch 2/10 - Train Acc: 75.00%, Loss: 0.7648
+  Epoch 3/10 - Train Acc: 81.53%, Loss: 0.5832
+  Epoch 4/10 - Train Acc: 85.87%, Loss: 0.4506
+  Epoch 5/10 - Train Acc: 88.13%, Loss: 0.3759
+  Epoch 6/10 - Train Acc: 90.40%, Loss: 0.3057
+  Epoch 7/10 - Train Acc: 92.33%, Loss: 0.2431
+  Epoch 8/10 - Train Acc: 93.25%, Loss: 0.2160
+  Epoch 9/10 - Train Acc: 93.98%, Loss: 0.1918
+  Epoch 10/10 - Train Acc: 94.38%, Loss: 0.1811
+
+BASELINE ACCURACY (Original Images): 79.70%
+
+Baseline model saved to: outputs/baseline_model.pth
+
+============================================================
+PHASE 2: PRIVACY-PRESERVING TRAINING
+============================================================
+======================================================================
+PRIVACY-PRESERVING: Classification on Hashed Data
+======================================================================
+Epoch 1/10:
+  Train - Task Acc: 11.81%, Loss: -5.5407, Identity Acc: 1.90%
+  Test  - Task Acc: 18.70%, Identity Acc: 2.30%
+Epoch 2/10:
+  Train - Task Acc: 22.88%, Loss: -5.6646, Identity Acc: 1.86%
+  Test  - Task Acc: 32.95%, Identity Acc: 2.00%
+Epoch 3/10:
+  Train - Task Acc: 39.31%, Loss: -6.1799, Identity Acc: 0.61%
+  Test  - Task Acc: 49.75%, Identity Acc: 1.95%
+Epoch 4/10:
+  Train - Task Acc: 55.99%, Loss: -6.7436, Identity Acc: 0.30%
+  Test  - Task Acc: 61.60%, Identity Acc: 1.80%
+Epoch 5/10:
+  Train - Task Acc: 70.80%, Loss: -7.1408, Identity Acc: 0.40%
+  Test  - Task Acc: 69.25%, Identity Acc: 1.95%
+Epoch 6/10:
+  Train - Task Acc: 76.53%, Loss: -7.3695, Identity Acc: 0.55%
+  Test  - Task Acc: 66.80%, Identity Acc: 1.75%
+Epoch 7/10:
+  Train - Task Acc: 79.81%, Loss: -7.4984, Identity Acc: 0.59%
+  Test  - Task Acc: 75.25%, Identity Acc: 1.85%
+Epoch 8/10:
+  Train - Task Acc: 84.04%, Loss: -7.6152, Identity Acc: 0.52%
+  Test  - Task Acc: 81.50%, Identity Acc: 2.30%
+Epoch 9/10:
+  Train - Task Acc: 91.44%, Loss: -7.7706, Identity Acc: 0.55%
+  Test  - Task Acc: 83.80%, Identity Acc: 1.90%
+Epoch 10/10:
+  Train - Task Acc: 95.70%, Loss: -7.9160, Identity Acc: 0.46%
+  Test  - Task Acc: 84.85%, Identity Acc: 1.95%
+Privacy-preserving model saved to: outputs/privacy_preserving_model.pth
+
+Privacy-preserving training completed
+  Private Accuracy: 84.85%
+  Identity Leakage: 1.95%
+  Utility Retention: 106.5%
+
+============================================================
+PHASE 3: SECURITY EVALUATION
+============================================================
+
+======================================================================
+INVERSION ATTACK: Attempting to Recover Original Images
+======================================================================
+
+Inversion Attack Results:
+PSNR: 11.27 dB
+Privacy Assessment: SUCCESS: Original images CANNOT be recovered
+Inversion attack completed
+  PSNR: 11.27 dB
+  Privacy Level: SUCCESS: Original images CANNOT be recovered
+
+============================================================
+PHASE 4: COMPREHENSIVE EVALUATION
+============================================================
+
+======================================================================
+COMPREHENSIVE EVALUATION SUMMARY
+======================================================================
+PERFORMANCE METRICS:
+  Baseline Accuracy (Original):    79.70%
+  Private Accuracy (Hashed):       84.85%
+  Utility Retention:               106.5%
+
+PRIVACY METRICS:
+  Identity Leakage:                1.95%
+  Identity Protection Score:       2.5%
+  Inversion PSNR:                  11.27 dB
+  Inversion Resistance Score:      24.9%
+
+OVERALL SCORES:
+  Privacy Score:                   11.4%
+  Overall System Score:            78.0%
+======================================================================
+
+============================================================
+PHASE 5: VISUALIZATION AND REPORTING
+============================================================
+Creating visualizations...
+Training curves saved: outputs/training_curves.png
+Reconstruction results saved: outputs/reconstruction_comparison.png
+Performance summary saved: outputs/performance_summary.png
+
+================================================================================
+PRIVACY-PRESERVING MACHINE LEARNING - DETAILED RESULTS
+================================================================================
+
+SYSTEM CONFIGURATION:
+----------------------------------------
+  Model Backbone:          resnet50
+  Feature Dimension:       512
+  Projected Dimension:     32
+  Privacy Noise Std:       0.5
+  Quantization Bits:       4
+  Training Epochs:         10
+  Dataset Size:            10000 train, 2000 test
+
+PERFORMANCE RESULTS:
+----------------------------------------
+  Baseline Accuracy:       79.70%
+  Private Accuracy:        84.85%
+  Utility Retention:       106.5%
+
+PRIVACY PROTECTION:
+----------------------------------------
+  Identity Leakage:        1.95% (Random: 2.0%)
+  Identity Protection:     2.5%
+  Inversion PSNR:          11.27 dB (Secure: <15 dB)
+  Inversion Resistance:    24.9%
+  Privacy Assessment:      SUCCESS: Original images CANNOT be recovered
+
+OVERALL ASSESSMENT:
+----------------------------------------
+  Privacy Score:           11.4%
+  Overall System Score:    78.0%
+  System Assessment:       GOOD - Balanced privacy-utility tradeoff
+
+================================================================================
+Results summary saved: outputs/results_summary.txt
+
+================================================================================
+SYSTEM EXECUTION COMPLETED SUCCESSFULLY
+================================================================================
+All results saved in: outputs
+
+Saved files:
+  - Baseline model: baseline_model.pth
+  - Privacy model: privacy_preserving_model.pth
+  - Training curves: training_curves.png
+  - Reconstruction results: reconstruction_comparison.png
+  - Results summary: results_summary.txt
+
+To load saved models, run: python load_models_demo.py
