@@ -1,0 +1,10 @@
+Privacy-Preserving ML Results Summary
+==================================================
+
+Baseline Accuracy: 79.70%
+Private Accuracy: 84.85%
+Utility Retention: 106.5%
+Identity Leakage: 1.95%
+PSNR: 11.27 dB
+Privacy Score: 11.4%
+Overall Score: 78.0%
